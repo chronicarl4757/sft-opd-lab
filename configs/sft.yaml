@@ -1,0 +1,32 @@
+seed: 42
+student: HuggingFaceTB/SmolLM2-135M
+data:
+  name: HuggingFaceH4/no_robots
+  n_train: 1500
+  n_heldout: 128
+  n_demo: 20
+  max_len: 256
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+train:
+  batch_size: 1
+  grad_accum: 8
+  lr: 1.0e-4
+  warmup_steps: 10
+  epochs: 1
+  max_steps: null
+  grad_ckpt: false
+  log_every: 10
+  ckpt_every: 100
+  out_dir: results/ckpt/sft
+  log_file: results/logs/sft.jsonl
+smoke:
+  data:
+    n_train: 64
+  train:
+    epochs: 1
+    max_steps: 20
+    ckpt_every: 1000
+    log_every: 5

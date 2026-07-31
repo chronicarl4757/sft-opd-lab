@@ -1,0 +1,24 @@
+seed: 42
+student: HuggingFaceTB/SmolLM2-135M
+teacher: HuggingFaceTB/SmolLM2-360M-Instruct
+adapters:
+  sft: results/ckpt/sft/final
+  opd: results/ckpt/opd/final
+data:
+  name: HuggingFaceH4/no_robots
+  n_train: 1500
+  n_heldout: 128
+  n_demo: 20
+  max_len: 256
+gen:
+  max_new_tokens: 128
+out:
+  metrics: results/metrics.json
+  samples: results/samples.md
+smoke:
+  data:
+    n_train: 64
+    n_heldout: 16
+    n_demo: 4
+  gen:
+    max_new_tokens: 64

@@ -1,0 +1,13 @@
+{
+  "n_heldout": 128,
+  "heldout_nll": {
+    "base": 2.9335,
+    "sft": 2.5235,
+    "opd": 2.525
+  },
+  "fwd_kl_to_teacher": {
+    "base": 1.0536,
+    "sft": 0.7556,
+    "opd": 0.739
+  }
+}

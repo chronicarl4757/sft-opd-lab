@@ -1,0 +1,29 @@
+[project]
+name = "sft-opd-lab"
+version = "0.1.0"
+description = "SFT -> OPD (on-policy distillation) full pipeline on CPU"
+# 与 .venv 的解释器一致（uv 管理的 Python 3.13）；torch 走阿里云 wheel 直链，
+# 直链只能对应一个 Python tag，所以这里把版本钉窄。换 Python 版本需同步改下方 wheel URL。
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.56",
+    "peft>=0.13",
+    "datasets>=3.0",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv.sources]
+# 本机网络实测：download.pytorch.org 走代理仅 ~59KB/s，阿里云镜像 ~8MB/s。
+# 恢复官方源：torch = { index = "pytorch-cpu" } + [[tool.uv.index]] 指向
+# https://download.pytorch.org/whl/cpu（explicit = true）。
+torch = { url = "https://mirrors.aliyun.com/pytorch-wheels/cpu/torch-2.13.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

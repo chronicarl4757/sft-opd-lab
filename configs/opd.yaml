@@ -1,0 +1,41 @@
+seed: 42
+student: HuggingFaceTB/SmolLM2-135M
+teacher: HuggingFaceTB/SmolLM2-360M-Instruct
+adapter_init: results/ckpt/sft/final
+data:
+  name: HuggingFaceH4/no_robots
+  n_train: 1500
+  n_heldout: 128
+  n_demo: 20
+  max_len: 256
+  opd_prompts: 256
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+gen:
+  max_new_tokens: 64
+  temperature: 0.9
+  top_p: 0.95
+distill:
+  beta: 0.5
+  temperature: 2.0
+  onpolicy_prob: 0.5
+train:
+  micro_batch: 1
+  grad_accum: 4
+  lr: 5.0e-5
+  steps: 100
+  grad_ckpt: false
+  log_every: 4
+  out_dir: results/ckpt/opd
+  log_file: results/logs/opd.jsonl
+smoke:
+  data:
+    n_train: 64
+    opd_prompts: 32
+  gen:
+    max_new_tokens: 48
+  train:
+    steps: 8
+    log_every: 2
